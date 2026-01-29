@@ -29,4 +29,4 @@ jobs:
       - name: 사용자 변수 사용가능하다
         run: |
           echo ${{ secrets.mem_ID }}
-          echo ${{secrets.MEM_PW}}
+          echo ${{ secrets.MEM_PW }}
