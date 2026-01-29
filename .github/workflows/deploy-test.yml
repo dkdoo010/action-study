@@ -1,0 +1,32 @@
+name: My First Workflow
+
+on:
+  push:
+    branches:
+      - main   # main 브랜치에 push될 때 실행
+
+jobs:
+  My-Job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Hello World
+        run: echo "Hello World"
+
+      - name: 여러 문장 작성하기
+        run: |
+          echo "Have"
+          echo "a"
+          echo "Good Time"
+
+      - name: 변수 사용이 가능하다
+        run: |
+          echo $GITHUB_SHA
+          echo $GITHUB_REPOSITORY
+      - name: 사용자 변수 사용가능하다
+        run: |
+          echo ${{ secrets.mem_ID }}
+          echo ${{secrets.MEM_PW}}
